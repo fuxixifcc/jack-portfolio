@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { useMemo } from 'react';
+import type { ComponentType } from 'react';
 
-type Tag = keyof JSX.IntrinsicElements;
+type Tag = keyof React.JSX.IntrinsicElements;
 
 interface FadeInProps {
   children: React.ReactNode;
@@ -24,7 +25,10 @@ export default function FadeIn({
   className,
   style,
 }: FadeInProps) {
-  const MotionEl = useMemo(() => motion.create(as as string), [as]);
+  const MotionEl = useMemo(
+    () => motion.create(as as string) as ComponentType<any>,
+    [as]
+  );
 
   return (
     <MotionEl
